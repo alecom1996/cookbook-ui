@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>По вкусу · Кулинарная книга</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><strong><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path fill="#db502c" d="M20 11C-3 1-4 39 20 37C44 39 43 1 20 11"/><path fill="#355538" d="M18 11L9 6L18 7L22 0L22 8L32 6L24 12L29 18L20 14L12 19Z"/></svg>По вкусу</strong>
+<button id="server">Адрес сервера</button><button class="primary" id="create">＋ Новый рецепт</button></header>
+<main><aside><h2>Мои рецепты <small id="total"></small></h2>
+<input type="search" id="search" placeholder="Поиск по блюду или продукту" aria-label="Поиск рецепта">
+<nav id="list"></nav></aside>
+<article><div id="error" role="alert"></div><div id="detail"></div></article></main>
+<dialog id="connection"><form id="connect"><h2>Подключение к книге</h2>
+<label>Адрес сервера<input id="address" required value="http://localhost:3000"></label>
+<p id="warning" role="alert"></p><footer><button type="button" class="cancel">Отмена</button><button class="primary">Подключиться</button></footer></form></dialog>
+<dialog id="editor"><form id="edit"><h2 id="heading"></h2>
+<label>Название<input id="title" maxlength="100" required></label>
+<label>Базовое число порций<input id="count" type="number" min="1" max="100" required></label>
+<h3>Ингредиенты</h3><div id="rows"></div><button type="button" id="add">＋ Ингредиент</button>
+<label>Приготовление · каждый шаг с новой строки<textarea id="steps" rows="5" maxlength="5000" required></textarea></label>
+<p id="problem" role="alert"></p><footer><button type="button" class="cancel">Отмена</button><button class="primary">Сохранить</button></footer></form></dialog>
+<script type="module" src="./app.js"></script></body></html>
